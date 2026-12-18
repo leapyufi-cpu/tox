@@ -588,6 +588,7 @@ textarea::placeholder,input[type=text]::placeholder{color:var(--faint);}
 </div>
 </template>
 
+<template id="tpl-t7"><iframe src="pazzo-restock/index.html?embed" title="門市補貨轉檔" style="display:block;width:100%;border:0;height:740px"></iframe></template>
 <template id="tpl-t6">
 <div class="block">
 <div class="block-label">Step 01 &nbsp; 上傳原始商品檔期表</div>
@@ -617,6 +618,7 @@ const TOOL_DEFS = [
   {id:'t3', name:'官網 TOP4 商品圖', desc:'上傳商品照片，自動產出四種尺寸的 TOP 標示圖', wide:false, tag:'僅 PAZZO 適用'},
   {id:'t4', name:'常態活動排除', desc:'從常態活動檔案中排除本次活動款式', wide:false},
   {id:'t5', name:'賣場 TAG 匯入', desc:'篩選活動款式、綁 TAG、拆分 200 筆下載，支援手動輸入與分類總表兩種模式', wide:true, badge:'NEW'},
+  {id:'t7', name:'門市補貨轉檔', desc:'整理門市補貨表，調整配貨後轉成後台上傳檔', wide:false, tag:'僅 PAZZO 適用', badge:'NEW'},
   {id:'t6', name:'門市檔期表整理', desc:'上傳商品檔期表，自動移除內部資訊並下載門市分享版 Excel', wide:false, tag:'僅 PAZZO 適用'},
 ];
 
@@ -760,6 +762,7 @@ const TOOLS = {
   t3:{name:'TOP4 商品圖',tpl:'tpl-t3',init:initT3},
   t4:{name:'常態活動排除',tpl:'tpl-t4',init:initT4},
   t5:{name:'賣場 TAG 匯入',tpl:'tpl-t5',init:initT5},
+  t7:{name:'門市補貨轉檔',tpl:'tpl-t7',init:()=>{}},
   t6:{name:'門市檔期表整理',tpl:'tpl-t6',init:()=>window.initPazzoScheduleCleaner()},
 };
 // init home on load
