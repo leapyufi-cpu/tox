@@ -2,13 +2,13 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#19283d;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif}header{background:white;border-bottom:1px solid #d9e0e9}header div,main{max-width:890px;padding:0 22px;margin:auto}header div,nav,.row,aside{display:flex;align-items:center;gap:16px}header div{height:74px}strong{font:600 23px Georgia;letter-spacing:5px}small,aside,header span{font-size:14px;color:#50637c}header span{margin-left:auto}h1{font-size:30px;margin:34px 0 18px}button,input,select{font:inherit;color:inherit;border-radius:10px;padding:11px 15px;border:1px solid #ccd6e4;background:white;min-width:0}button{cursor:pointer;font-weight:600}nav{gap:6px;padding:5px;border-radius:13px;background:#e3e9f1}nav button{flex:1;border:0;background:none;color:#495972}nav button[aria-pressed=true]{background:white;box-shadow:0 2px 5px #18325814;color:#184ec3}section{margin:16px 0;border-radius:18px;padding:28px;background:white;border:1px solid #dde3ec;box-shadow:0 5px 15px #19283d06}p{margin:0 0 18px}label{display:block;font-size:14px;font-weight:600;flex:1;min-width:0}input,select{display:block;width:100%;margin-top:5px;font-size:16px;font-weight:400}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M3 6l6 6 6-6' fill='none' stroke='%2350637c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:36px}
 #drop{width:100%;background:#f5f8ff;border:1.5px dashed #8aa7dc;margin:20px 0 0;padding:31px 10px;color:#2057bb}#drop:hover,#drop.over{background:#e8efff;border-color:#2057bb}svg{display:block;margin:0 auto 10px}small{display:block;font-weight:400}#status{margin:15px 0;overflow-wrap:anywhere;color:#485e78;font-size:15px}#status.err{color:#b12920}#save{background:#2158cc;color:white;border:0;padding:13px 25px}#save:disabled{background:#dde5f2;color:#475e7e;cursor:default}.row{align-items:end}#stats{display:flex;justify-content:space-around;text-align:center;background:#f2f7ff;padding:10px;border-radius:10px;font-size:14px}b{display:block;font-size:21px}details{margin:14px 0}summary{cursor:pointer}article{max-height:210px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:6px;border-bottom:1px solid #ddd}th{position:sticky;top:0;background:white}aside{margin:0 4px 30px}aside svg{margin:0;flex:none}#choose{margin-top:12px}[hidden]{display:none!important}@media(max-width:580px){section{padding:16px}header div,main{padding:0 12px}nav button{padding:10px 2px;font-size:15px}.row{display:grid;grid-template-columns:1fr}h1{margin:20px 0 12px;font-size:25px}#stats{font-size:13px}}
-body.embed header,body.embed h1{display:none}body.embed main{padding:0 0 20px;margin:0 auto}body.embed{background:transparent}body.embed section{padding:18px}</style><header><div><strong>PAZZO</strong><span>門市營運工具</span></div></header>
+body.embed header,body.embed h1{display:none}body.embed main{padding:0 0 20px;margin:0 auto}body.embed{background:transparent}body.embed section{padding:18px}#hint,#log{background:#eff5ff;padding:12px 15px;border-radius:9px;color:#294e86;font-size:14px;margin:13px 0}#status{white-space:pre-line}#note{width:100%;resize:vertical;border:1px solid #c9d7e9;border-radius:7px;font:inherit;padding:9px;margin-top:6px}#copy{font-size:14px;padding:6px 12px;margin-right:10px}#dates{margin-top:12px}.guide{font-size:14px;color:#485e78}#drop{padding:18px 8px;margin-top:6px}section{padding:21px}#help{font-size:15px}#log button{color:#184ec3}label{display:block}</style><header><div><strong>PAZZO</strong><span>門市營運工具</span></div></header>
 <main><h1>門市補貨轉檔</h1><nav><button id=one aria-pressed=true>整理門市補貨表</button><button id=two aria-pressed=false>產出後台上傳檔</button></nav>
-<section><p id=help></p><div id=dates class=row><label>門市到貨日（週五或週日）<input type=date id=arrival></label><label>打單日（用於檔名）<input type=date id=order></label></div>
-<input hidden id=file type=file accept=".xlsx"><button id=drop><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="11" y="4" width="32" height="40" rx="4" fill="#e0ebff"/><path d="M20 14h16v20H20zM28 14v20M20 21h16M20 28h16"/><rect x="2" y="15" width="20" height="20" rx="4" fill="#235cc8"/><path stroke="white" d="M8 20l8 10m0-10L8 30"/></svg><span id=prompt></span><small>或點此選擇檔案　·　.xlsx，限 30 MB</small></button>
-<label hidden id=choose>多個頁籤符合，請選取門市連結開啟的那一頁<select id=pick></select></label>
+<section><p id=help></p><div class=row><label>門市<select id=store><option value="">依檔名辨識或手動選擇</option><option>南西</option><option>ATT</option><option>西門</option><option>信義</option><option>文心</option><option>板橋</option><option>民族</option><option>光復</option><option>大隆</option></select></label><label>收貨位置<select id=place></select></label></div><div id=dates class=row><label>門市到貨日（三、四、五、日）<input type=date id=arrival></label><label>打單日（用於檔名）<input type=date id=order></label></div>
+<div id=hint></div><details class=guide><summary>查看打單順序與注意事項</summary>週一依序處理南西、ATT、西門、信義、文心、板橋、民族、光復、大隆。請依門市需求確認到貨日。新品補打、紙袋及一般補貨分開處理。現貨與實際配貨由打單人員確認。</details><input hidden id=file type=file accept=".xlsx"><button id=drop><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="11" y="4" width="32" height="40" rx="4" fill="#e0ebff"/><path d="M20 14h16v20H20zM28 14v20M20 21h16M20 28h16"/><rect x="2" y="15" width="20" height="20" rx="4" fill="#235cc8"/><path stroke="white" d="M8 20l8 10m0-10L8 30"/></svg><span id=prompt></span><small>或點此選擇檔案　·　.xlsx，限 30 MB</small></button>
+<div id=erp hidden style="margin-top:14px"><label>信義 ERP 範本（另選一份已成功匯入的補貨單）<input type=file accept=".xlsx" id=refFile></label><small id=refInfo></small><small>只取轉撥設定與相同品號的規格。數量以本次完成版為準。請確認範本為信義店補貨用。</small></div><label hidden id=choose>多個頁籤符合，請選取門市連結開啟的那一頁<select id=pick></select></label>
 <div role=status id=status></div><div id=result hidden><div id=stats></div><details><summary>查看轉檔明細</summary><article><table><thead><tr><th>來源列</th><th>13 碼品號</th><th>配貨量</th></tr></thead><tbody></tbody></table></article></details></div>
-<div class=row><label>輸出檔名（可修改）<input id=name maxlength=125></label><button id=save disabled>下載 Excel</button></div></section>
+<div id=log hidden><label>物流記事本草稿（請補上到貨時間及單號）<textarea id=note rows=2></textarea></label><button id=copy>複製貼文</button><span id=copied role=status></span></div><div id=download class=row><label>輸出檔名（可修改）<input id=name maxlength=125></label><button id=save disabled>下載 Excel</button></div></section>
 <aside><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 1L1 4v6q0 5 8 9 8-4 8-9V4Z M5 10l3 3 5-6"/></svg>Excel 只在這台裝置處理。網站不會上傳或儲存檔案，也不會修改原檔。</aside></main>
 <script>if(location.search==="?embed")document.body.classList.add("embed");</script><script>const enc=new TextEncoder(),dec=new TextDecoder()
 class JSZip{
@@ -41,12 +41,12 @@ let z=await JSZip.loadAsync(f),w=await xml(z,'xl/workbook.xml'),links=all(await 
 
 let sheets=all(w,'sheet').filter(s=>(s.getAttribute('state')||'visible')=='visible')
 if(first){
-if(!arrival.value||![0,5].includes(arrival.valueAsDate.getUTCDay()))fail('請選擇週五或週日到貨。')
+if(!arrival.value||![0,3,4,5].includes(weekday()))fail('請選擇週三、週四、週五或週日到貨。')
 if(!order.value)fail('請選擇打單日。')
 let d=md(arrival)
 sheets=sheets.filter(s=>{let name=s.getAttribute('name').normalize('NFKC').toUpperCase()
-return /(?:^|[^A-Z])(?:PAZZO|PZ)(?![A-Z])/.test(name)&&new RegExp('(?:^|[^0-9])(?:20[0-9]{2}[-./]?)?'+d.slice(0,2)+'[-./]?'+d.slice(2)+'(?![0-9])').test(name)})
-if(!sheets.length)fail('沒有找到 '+d+' 到貨的可見 PAZZO 或 PZ 頁籤，請確認日期和檔案。')
+return (/(?:^|[^A-Z])(?:PAZZO|PZ)(?![A-Z])/.test(name)||(xy()&&/^\s*\d{2}[-./]?\d{2}(?:補貨|補|追加|加補)?\s*$/.test(name)))&&new RegExp('(?:^|[^0-9])(?:20[0-9]{2}[-./]?)?'+d.slice(0,2)+'[-./]?'+d.slice(2)+'(?![0-9])').test(name)})
+if(!sheets.length)fail('沒有找到 '+d+' 到貨的可用頁籤，請確認日期和檔案。')
 if(sheets.length>1){
 if(token!==ticket)return
 if(!selected){choose.hidden=false;pick.replaceChildren(new Option('請選擇頁籤',''),...sheets.map(s=>new Option(s.getAttribute('name'),s.getAttribute('name'))));fail('Excel 無法確認原雲端連結指向哪一頁，請手動選擇。')}
@@ -60,20 +60,25 @@ if(!path)fail('無法辨識工作表。')
 let rows=all(await xml(z,new URL(path,'https://local.invalid/xl/workbook.xml').pathname.slice(1)),'row').map(r=>{
 let a={};for(let c of all(r,'c')){let v=all(c,'v')[0]?.textContent?.trim()||'',t=c.getAttribute('t');a[c.getAttribute('r').replace(/\d/g,'')]=t=='s'?ss[v]:t=='inlineStr'?str(c):t=='e'||t=='b'?'錯誤':v}return [r.getAttribute('r'),a]})
 if(first)return prepare(rows,s.getAttribute("name"))
+if(!xy()&&rows.some(([,r])=>Object.values(r).includes('庫存數(不含在途)')&&Object.values(r).includes('補貨需求數')))fail('這份檔案符合信義格式，請確認門市。')
 let h=rows.findIndex(([,a])=>['條碼','配貨'].every(k=>Object.values(a).includes(k)))
 if(h<0)continue
+if(/^\d{4}(?:\(|$)/.test(s.getAttribute('name'))&&!s.getAttribute('name').startsWith(md(arrival)))fail('完成版頁籤日期與到貨日不一致，請核對。')
 let col=k=>{let keys=Object.keys(rows[h][1]).filter(p=>rows[h][1][p]==k);if(keys.length!=1)fail('欄位重複，請確認 '+k);return keys[0]}
-matches.push([s.getAttribute('name'),rows.slice(h+1),col('條碼'),col('配貨')])
+matches.push([s.getAttribute('name'),rows.slice(h+1),col('條碼'),col('配貨'),...(xy()?['品名','顏色','尺碼'].map(col):[])])
 }
 if(matches.length!=1)fail(matches.length?'多個工作表含條碼和配貨，請只保留本次要打單的工作表。':'找不到「條碼」及「配貨」欄位，請確認已選取調整後的完成版。')
-let [sheet,rows,a,b]=matches[0],data=[],zero=0,errors=[],seen=new Set()
+let [sheet,rows,a,b,title,color,size]=matches[0],data=[],zero=0,errors=[],seen=new Set()
 for(let [i,r] of rows){
 let code=r[a]||'',v=r[b]||'',q=Number(v)
 if(!code&&!v&&!Object.values(r).some(Boolean))continue
+if(Object.values(r).some(t=>String(t).includes('購物紙袋')))fail('紙袋需另行打單，請移除第 '+i+' 列。')
 if(!/^\d+(\.0+)?$/.test(v)||!Number.isSafeInteger(q)){errors.push(i+'（配貨量異常或空白）');continue}
 if(!q){zero++;continue}
 if(!/^[a-zA-Z0-9]{13}$/.test(code)){errors.push(i+'（條碼須為 13 碼英數字）');continue}
-if(seen.has(code)){errors.push(i+'（品號重複）');continue}seen.add(code);data.push([code,q,i])
+if(seen.has(code)){errors.push(i+'（品號重複）');continue}seen.add(code)
+if(xy()&&(!r[title]||!r[color]||!r[size])){errors.push(i+'（品名、顏色或尺碼空白）');continue}
+data.push([code,q,i,r[title],r[color]+'-'+r[size]])
 }
 if(errors.length)fail('有 '+errors.length+' 列待確認，已暫停輸出。請檢查來源列 '+errors.slice(0,8).join('、')+'。')
 if(!data.length)fail('沒有可上傳的正數配貨，已排除 '+zero+' 筆零配貨。')
@@ -93,19 +98,104 @@ let today=new Date();order.value=dateStr(today)
 while(![0,5].includes(today.getDay()))today.setDate(today.getDate()+1)
 arrival.value=dateStr(today)
 function reset(){
-ticket++;blob=null;save.disabled=true;res.hidden=true;msg.className='';msg.textContent=first?'只讀取到貨日相符、未隱藏的 PAZZO 或 PZ 頁籤。':'依品號排序，贈品和單價留空。請確認使用的是調整後的完成版。'
+showRef()
+$("#log").hidden=true;$("#download").hidden=false;
+ticket++;blob=null;save.disabled=true;res.hidden=true;msg.className='';msg.textContent=first?'只讀取符合到貨日的可見品牌頁籤。信義可使用純日期頁籤。':'依品號排序，贈品和單價留空。請確認使用的是調整後的完成版。'
 }
 function switchMode(on){
 first=on;source=null;choose.hidden=true;pick.replaceChildren();reset()
-$('#dates').hidden=!on;$('#one').setAttribute('aria-pressed',on);$('#two').setAttribute('aria-pressed',!on)
-$('#help').textContent=on?'選擇到貨日，匯入門市的 Excel。下載後請填寫現貨、調整配貨並儲存，再切換到「產出後台上傳檔」。':'匯入已調整的 Excel，將「條碼」和「配貨」轉為平台的「品號」和「數量」，整列排除配貨為 0 的商品。'
+$('#dates').hidden=false;$('#one').setAttribute('aria-pressed',on);$('#two').setAttribute('aria-pressed',!on)
+$('#help').textContent=on?'選擇到貨日，匯入門市的 Excel。下載後請填寫現貨、調整配貨並儲存，再切換到「產出後台上傳檔」。':'匯入已調整的配貨完成版，排除配貨為 0 的商品。一般門市產出 OMS 檔，信義店請另選 ERP 範本。'
 $('#prompt').textContent=on?'拖曳門市原始 Excel 到這裡':'拖曳配貨完成版到這裡'
-out.value=on?'門市補貨_'+md(order):'PA ATT_B1F倉庫_'+md(order)+'補貨'
+out.value=on?'門市補貨_'+md(order):label()+md(order)+'補貨'
 }
 $('#one').onclick=()=>{if(!first)switchMode(true)}
 $('#two').onclick=()=>{if(first)switchMode(false)}
 function rerun(){choose.hidden=true;pick.replaceChildren();if(source)load([source]);else reset()}
-arrival.onchange=order.onchange=rerun
+let reference=null
+const refFile=$('#refFile')
+function showRef(){
+ $('#erp').hidden=first||!xy()
+ $('#refInfo').textContent=reference?'已選取 '+reference.name+'，可供本頁重複使用。':'請選取一份信義補貨轉撥單作為範本。'
+ save.textContent=first?'下載打單表':xy()?'下載 ERP 轉撥單':'下載 OMS 上傳檔'
+}
+refFile.onchange=()=>{reference=refFile.files[0]||null;showRef();rerun()}
+function freshBook(){return JSZip.loadAsync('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')}
+async function transfer(data,ref){
+ if(!ref)return {blob:null,info:'請選擇信義 ERP 範本，才可下載轉撥單。'}
+ if(ref.size>30000000)fail('請使用 30 MB 內的信義轉撥單範本。')
+ let z=await JSZip.loadAsync(ref),p='xl/worksheets/sheet1.xml',doc=await xml(z,p),ss=z.file('xl/sharedStrings.xml')?all(await xml(z,'xl/sharedStrings.xml'),'si').map(str):[]
+ let sourceRows=all(doc,'row').map(r=>{let a={};for(let c of all(r,'c')){let t=c.getAttribute('t'),v=all(c,'v')[0]?.textContent||'';a[c.getAttribute('r').replace(/\d/g,'')]=t=='s'?ss[v]:t=='inlineStr'?str(c):v}return a})
+ let cols='ABCDEFGHIJKLMN'.split(''),titles='單別 單號 轉出廠別 單據日期 單別 單號 序號 品號 品名 規格 數量 轉出庫 轉入庫 確認碼'.split(' ')
+ let [h,k]=sourceRows,fields=['A','C','E','L','M','N']
+ if(!k||cols.some((c,i)=>h[c]!==titles[i])||fields.some(c=>!k[c])||!/^\d+$/.test(k.A)||k.A!==k.E||k.N!=='Y'||!ref.name.includes('信義'))fail('請使用檔名含「信義」、有明細的信義店 ERP 補貨轉撥單。')
+ let mapping=new Map()
+ for(let row of sourceRows.slice(1)){
+  if(!row.H)continue
+  if(fields.some(c=>row[c]!==k[c]))fail('範本含多組轉撥設定，請使用同一門市、同一倉庫的轉撥單。')
+  if(row.J)mapping.set(row.H,row.J)
+ }
+ const changes=[]
+ function line(i,values){
+ return '<row r="'+i+'">'+values.map((v,n)=>{
+ if(v==null)return ''
+ let start='<c r="'+cols[n]+i+'"'
+ return typeof v=='number'?start+'><v>'+v+'</v></c>':start+' t="inlineStr"><is><t>'+escapeXml(v)+'</t></is></c>'
+ }).join('')+'</row>'
+ }
+ if(data.length>9999)fail('超過四碼序號上限，請分批處理。')
+ let body=line(1,titles)+data.map(([code,q,i,name,spec],j)=>{
+ let actual=mapping.get(code)||spec
+ if(actual!==spec)changes.push(code+'　'+spec+' → '+actual)
+ return line(j+2,[+k.A,null,k.C,null,+k.E,null,String(j+1).padStart(4,'0'),code,name,actual,q,k.L,k.M,k.N])
+ }).join('')
+ let clean=await freshBook()
+ clean.file('xl/workbook.xml',(await clean.file('xl/workbook.xml').async('string')).replace('1218(PZ)補貨','工作表1'))
+ clean.file(p,'<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:N'+(data.length+1)+'"/><cols>'+[9,12,13,14,9,12,9,19,50,22,10,12,12,11].map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+body+'</sheetData></worksheet>')
+ return {blob:await clean.generateAsync({mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),info:'信義 ERP　'+k.A+'　'+k.L+' → '+k.M+'　請核對轉出、轉入庫。'+(changes.length?'\n依範本品號調整規格共 '+changes.length+' 筆\n'+changes.join('\n'):'')}
+}
+
+const store=$('#store'),place=$('#place'),hint=$('#hint'),note=$('#note')
+const routes={'南西':['1F倉庫'],'ATT':['B1F倉庫'],'西門':['4F倉庫'],'信義':['1F倉庫'],'文心':['1F倉庫','1F陳列','2F倉庫','2F陳列'],'板橋':['1F倉庫'],'民族':['1F倉庫'],'光復':['2F倉庫','3F倉庫'],'大隆':['2F倉庫']}
+const xy=()=>store.value==='信義',weekday=()=>arrival.valueAsDate?.getUTCDay()
+let total=0,autoDate=true
+function locations(){
+ const a=routes[store.value]||[]
+ place.replaceChildren(...(a.length===1?[]:[new Option('請選擇','')]),...a.map(t=>new Option(t,t)))
+ place.disabled=a.length<=1
+}
+function guidance(){
+showRef()
+ let d=weekday(),s=store.value,w=['光復','信義','ATT','板橋'].includes(s)?3:4
+ let text=({3:'週一 11:00 後打單，18:00 前建立物流記事本。',4:'週一 11:00 後打單，18:00 前建立物流記事本。',5:'週三 15:00 前完成打單與物流記事本。',0:'週四 18:00 前完成打單與物流記事本。'})[d]||'請確認門市到貨日。'
+ if(s&&[3,4].includes(d)&&w!==d)text+=' 此店平常週'+('日一二三四五六'[w])+'到貨，請核對本次需求。'
+ if(xy())text+=' 信義使用轉撥單，請勿上傳一般 OMS。'
+ if(routes[s]?.length>1)text+=' 請分開處理不同樓層或陳列位置，每次只匯入一份。'
+ hint.textContent=text
+}
+function dateDefault(){
+ if(!autoDate||!order.value)return
+ const date=new Date(order.value+'T12:00:00'),d=date.getDay(),wed=['光復','信義','ATT','板橋'].includes(store.value)
+ let jump=[3,wed||!store.value?2:3,3,2,3,0,1][d];date.setDate(date.getDate()+jump);arrival.value=dateStr(date)
+}
+function label(){
+ let s=store.value?'PA'+(store.value==='ATT'?' ':'')+store.value+'店':'PA門市'
+ return s+'_'+(place.value||'請選位置')+'_'
+}
+function updateNote(){
+ note.value=label()+'補貨(共'+total+'件)\n'+(arrival.value?arrival.value.slice(5).replace('-','/')+'（'+('日一二三四五六'[weekday()])+'）':'')
+ $('#copied').textContent=''
+}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(note.value);$('#copied').textContent='已複製'}catch{note.focus();note.select();$('#copied').textContent='請按 Ctrl+C 複製'}}
+store.onchange=()=>{
+ if(source&&blob){source=null;file.value=''}
+ locations();dateDefault();guidance();rerun()
+}
+place.onchange=()=>{guidance();rerun()}
+arrival.onchange=()=>{autoDate=false;guidance();rerun()}
+order.onchange=()=>{dateDefault();guidance();rerun()}
+locations();dateDefault();guidance()
+
 pick.onchange=()=>load([source],pick.value)
 switchMode(true)
 const escapeXml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -114,38 +204,60 @@ let labels=['貨號','品名','顏色','尺碼','條碼','零售扣庫數','近�
 const clean=s=>String(s).normalize('NFKC').replace(/\s/g,'').replace('近週','近周').replace('門市補貨需求量','門市補貨需求數')
 let h=lines.findIndex(([,r])=>Object.values(r).map(clean).includes('條碼'))
 if(h<0)fail('找不到條碼欄，請確認工作表。')
-let header=lines[h][1],keys=labels.map(l=>{let a=Object.keys(header).filter(k=>clean(header[k])==l);if(a.length!==1)fail('欄位缺漏或重複，請確認「'+l+'」。');return a[0]})
-let data=[],body=''
+const isX=xy()
+if(isX){labels[7]='庫存數(不含在途)';labels[8]='補貨需求數'}
+let header=lines[h][1],remark=Object.keys(header).find(k=>clean(header[k])=='備註'),keys=labels.map(l=>{let a=Object.keys(header).filter(k=>clean(header[k])==l);if(!a.length&&isX&&l=="貨號")return null;if(a.length!==1)fail('欄位缺漏或重複，請確認「'+l+'」。');return a[0]})
+let data=[],body='',bags=lines.slice(0,h).filter(([,r])=>Object.values(r).some(t=>t.includes('紙袋'))).map(([i,r])=>'第 '+i+' 列 '+Object.values(r).find(t=>t.includes('紙袋'))+'，需求 '+(r[keys[8]]||'請核對'))
 for(let [i,r] of lines.slice(h+1)){
 let vals=keys.map(k=>r[k]||'')
 if(!vals.some(Boolean))continue
+if(vals[1].includes('紙袋')){bags.push('第 '+i+' 列 '+vals[1]+'，需求 '+vals[8]);continue}
+if(isX&&!vals[0])vals[0]=vals[4].slice(0,9)
 if(!/^[A-Za-z0-9]{13}$/.test(vals[4]))fail('第 '+i+' 列條碼不是 13 碼英數字，請確認。')
 if(!/^\d+(\.0+)?$/.test(vals[8])||!Number.isSafeInteger(+vals[8]))fail('第 '+i+' 列門市補貨需求數空白或異常，請確認。')
-let q=+vals[8],j=data.length+2;data.push([vals[4],q,i]);vals.push(q,'',-q)
+let q=+vals[8],j=data.length+2;data.push([vals[4],q,i]);vals.push(q,'',-q);if(isX)vals.push(r[remark]||'')
 body+='<row r="'+j+'" ht="19" customHeight="1">'+vals.map((v,k)=>{
 let a='<c r="'+String.fromCharCode(65+k)+j+'" s="'+([141,140,138,138][k-8]||137)+'"'
 if(v==='')return a+'/>'
-if(k<5||!Number.isFinite(+v))return a+' t="inlineStr"><is><t>'+escapeXml(v)+'</t></is></c>'
+if(k<5||k===12||!Number.isFinite(+v))return a+' t="inlineStr"><is><t>'+escapeXml(v)+'</t></is></c>'
 return a+'>'+(k==11?'<f>K'+j+'-J'+j+'</f>':'')+'<v>'+Number(v)+'</v></c>'
 }).join('')+'</row>'
 }
 if(!data.length)fail('沒有商品資料。')
-let z=await JSZip.loadAsync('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'),p='xl/worksheets/sheet1.xml',w='xl/workbook.xml'
-z.file(p,(await z.file(p).async('string')).replaceAll('A1:L112','A1:L'+(data.length+1)).replace('</sheetData>',()=>body+'</sheetData>'))
+let z=await freshBook(),p='xl/worksheets/sheet1.xml',w='xl/workbook.xml'
+
+let base=await z.file(p).async('string')
+if(isX)base=base.replace('庫存數(含在途)','庫存數(不含在途)').replace('門市補貨需求數','補貨需求數').replace('安全庫存','安全').replace('</cols>','<col min="13" max="13" width="28" customWidth="1"/></cols>').replace('spans="1:12"','spans="1:13"').replace('</row>','<c r="M1" s="137" t="inlineStr"><is><t>備註</t></is></c></row>')
+z.file(p,base.replaceAll('A1:L112',(isX?'A1:M':'A1:L')+(data.length+1)).replace('</sheetData>',()=>body+'</sheetData>'))
 z.file(w,(await z.file(w).async('string')).replace('1218(PZ)補貨',()=>escapeXml(sheet)))
-return {sheet,data,zero:0,result:await z.generateAsync({mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+return {sheet,data,bags,zero:0,result:await z.generateAsync({mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
 }
 
 async function load(files,selected){
 if(!selected){choose.hidden=true;pick.replaceChildren();source=null}
-let curr=++ticket;save.disabled=true;blob=null;res.hidden=true;msg.className='';msg.textContent='核對配貨資料中…'
+reset();let curr=++ticket;save.disabled=true;blob=null;res.hidden=true;msg.className='';msg.textContent='核對配貨資料中…'
 try{
-if(files.length!=1)fail('請一次拖入一份完成版。')
-let f=source=files[0],parsed=await read(f,selected,curr);if(curr!=ticket)return;let {sheet,zero,data}=parsed,result=parsed.result||await make(data);if(curr!=ticket)return
-if(first)out.value=f.name.replace(/\.xlsx$/i,"")+"_"+md(order);blob=result;msg.textContent=f.name+'　／　'+sheet
+if(files.length!=1)fail('請一次拖入一份 Excel。')
+let f=source=files[0]
+let names=Object.keys(routes).filter(n=>f.name.toUpperCase().includes(n))
+if(!store.value&&names.length===1){store.value=names[0];locations();dateDefault();guidance();showRef()}
+if(!store.value)fail('請選擇門市，選好後會自動繼續。')
+if(names.length===1&&names[0]!==store.value)fail('檔名顯示 '+names[0]+'，與所選門市不符，請核對。')
+if(!first&&!place.value)fail('請選擇收貨位置。')
+if(!order.value||![0,3,4,5].includes(weekday()))fail('請確認打單日和到貨日。')
+let parsed=await read(f,selected,curr);if(curr!=ticket)return;let {sheet,zero,data}=parsed,erpResult=!first&&xy()?await transfer(data,reference):null,result=parsed.result||(erpResult?erpResult.blob:await make(data));if(curr!=ticket)return
+if(first)out.value=f.name.replace(/(?:_\d{4})?\.xlsx$/i,"")+"_"+md(order);else out.value=(store.value==='ATT'?label().replace('ATT店','ATT'):label())+md(order)+'補貨'
+blob=result;msg.textContent=f.name+'　／　'+sheet
 $('#stats').innerHTML=(first?['商品筆數','零需求','保留筆數','預設配貨件數']:['原始筆數','排除零配貨','上傳筆數','配貨件數']).map((s,i)=>'<div>'+s+'<b>'+[zero+data.length,first?data.filter(r=>!r[1]).length:zero,data.length,data.reduce((n,r)=>n+r[1],0)][i]+'</b></div>').join('')
 $('tbody').innerHTML=data.map(([c,q,i])=>'<tr><td>'+Number(i)+'</td><td>'+c+'</td><td>'+q+'</td></tr>').join('')
-res.hidden=false;save.disabled=false
+res.hidden=false;save.disabled=!blob;$('#download').hidden=!blob
+if(first){
+if(parsed.bags.length)msg.textContent+='\n以下紙袋請另行處理，未列入商品數量。\n'+parsed.bags.join('\n')
+msg.textContent+='\n配貨預填需求數，現貨留白。請自行調整後儲存。'
+}else{
+total=data.reduce((n,r)=>n+r[1],0);updateNote();$('#log').hidden=false
+if(xy())msg.textContent+='\n'+erpResult.info
+}
 }catch(e){if(curr==ticket){msg.className='err';msg.textContent=e.message}}
 }
 drop.onclick=()=>file.click();file.onchange=()=>{load(Array.from(file.files));file.value=''}
